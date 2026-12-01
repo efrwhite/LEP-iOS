@@ -33,7 +33,7 @@ struct InputField: View {
 
                 if isSecure {
                     Button(action: { isPasswordVisible.toggle() }) {
-                        Image(systemName: isPasswordVisible ? "eye.slash" : "eye.slash")
+                        Image(systemName: isPasswordVisible ? "eye" : "eye.slash")
                             .font(.system(size: 18))
                             .foregroundColor(Color(white: 0.5))
                     }
@@ -118,6 +118,7 @@ struct LoginView: View {
 
     var onNavigateToRegister: (() -> Void)? = nil
     var onLoginSuccess: (() -> Void)? = nil
+    var onBack: (() -> Void)? = nil
 
     var body: some View {
         GeometryReader { geometry in
@@ -128,6 +129,22 @@ struct LoginView: View {
                     VStack(spacing: 0) {
                         Spacer()
                             .frame(height: max(40, (geometry.size.height - 650) / 2))
+
+                        if let onBack {
+                            HStack {
+                                Button(action: onBack) {
+                                    HStack(spacing: 4) {
+                                        Image(systemName: "chevron.left")
+                                            .font(.system(size: 16, weight: .semibold))
+                                        Text("Back")
+                                            .font(.system(size: 16, weight: .medium))
+                                    }
+                                    .foregroundColor(primaryGreen)
+                                }
+                                Spacer()
+                            }
+                            .padding(.bottom, 16)
+                        }
                         
                         Text("Login")
                             .font(.system(size: 32, weight: .bold))
@@ -203,6 +220,7 @@ struct RegisterView: View {
 
     var onNavigateToLogin: (() -> Void)? = nil
     var onRegisterSuccess: (() -> Void)? = nil
+    var onBack: (() -> Void)? = nil
 
     var body: some View {
         GeometryReader { geometry in
@@ -213,7 +231,23 @@ struct RegisterView: View {
                     VStack(spacing: 0) {
                         Spacer()
                             .frame(height: max(40, (geometry.size.height - 700) / 2))
-                        
+
+                        if let onBack {
+                            HStack {
+                                Button(action: onBack) {
+                                    HStack(spacing: 4) {
+                                        Image(systemName: "chevron.left")
+                                            .font(.system(size: 16, weight: .semibold))
+                                        Text("Back")
+                                            .font(.system(size: 16, weight: .medium))
+                                    }
+                                    .foregroundColor(primaryGreen)
+                                }
+                                Spacer()
+                            }
+                            .padding(.bottom, 16)
+                        }
+
                         Text("Register")
                             .font(.system(size: 32, weight: .bold))
                             .foregroundColor(Color(white: 0.2))
@@ -292,6 +326,8 @@ struct LoginRootView: View {
     @State private var navigateToRegister: Bool = false
     @State private var navigateToMainTab: Bool = false
 
+    var onBack: (() -> Void)? = nil
+
     var body: some View {
         LoginView(
             onNavigateToRegister: {
@@ -299,7 +335,8 @@ struct LoginRootView: View {
             },
             onLoginSuccess: {
                 navigateToMainTab = true
-            }
+            },
+            onBack: onBack
         )
         .navigationDestination(isPresented: $navigateToMainTab) {
             MainTabView()
@@ -316,6 +353,8 @@ struct RegisterRootView: View {
     @State private var isLogin: Bool = false
     @State private var navigateToMainTab: Bool = false
 
+    var onBack: (() -> Void)? = nil
+
     var body: some View {
         RegisterView(
             onNavigateToLogin: {
@@ -323,14 +362,15 @@ struct RegisterRootView: View {
             },
             onRegisterSuccess: {
                 navigateToMainTab = true
-            }
+            },
+            onBack: onBack
         )
         .navigationDestination(isPresented: $navigateToMainTab) {
             MainTabView()
                 .navigationBarBackButtonHidden(true)
         }
         .navigationDestination(isPresented: $isLogin) {
-            LoginRootView()
+            LoginRootView(onBack: { isLogin = false })
                 .navigationBarBackButtonHidden(true)
         }
     }

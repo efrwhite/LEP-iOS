@@ -59,11 +59,11 @@ struct WelcomeView: View {
             }
         }
         .navigationDestination(isPresented: $navigateToLogin) {
-            LoginRootView()
+            LoginRootView(onBack: { navigateToLogin = false })
                 .navigationBarBackButtonHidden(true)
         }
         .navigationDestination(isPresented: $navigateToRegister) {
-            RegisterRootView()
+            RegisterRootView(onBack: { navigateToRegister = false })
                 .navigationBarBackButtonHidden(true)
         }
     }
