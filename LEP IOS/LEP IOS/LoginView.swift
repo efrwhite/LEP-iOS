@@ -115,6 +115,8 @@ struct SocialButton: View {
 struct LoginView: View {
     @State private var email: String = ""
     @State private var password: String = ""
+    @State private var errorMessage: String? = nil
+    @State private var isLoading = false
 
     var onNavigateToRegister: (() -> Void)? = nil
     var onLoginSuccess: (() -> Void)? = nil
@@ -174,15 +176,29 @@ struct LoginView: View {
                                 }
                             }
 
-                            Button(action: { onLoginSuccess?() }) {
-                                Text("Login")
-                                    .font(.system(size: 16, weight: .semibold))
-                                    .foregroundColor(.white)
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 16)
-                                    .background(primaryGreen)
-                                    .cornerRadius(25)
+                            if let errorMessage {
+                                Text(errorMessage)
+                                    .font(.system(size: 13))
+                                    .foregroundColor(.red)
+                                    .multilineTextAlignment(.center)
                             }
+
+                            Button(action: logIn) {
+                                Group {
+                                    if isLoading {
+                                        ProgressView().tint(.white)
+                                    } else {
+                                        Text("Login")
+                                            .font(.system(size: 16, weight: .semibold))
+                                            .foregroundColor(.white)
+                                    }
+                                }
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 16)
+                                .background(primaryGreen)
+                                .cornerRadius(25)
+                            }
+                            .disabled(isLoading)
                             .padding(.top, 12)
                         }
 
@@ -209,6 +225,27 @@ struct LoginView: View {
             }
         }
     }
+
+    private func logIn() {
+        errorMessage = nil
+        let trimmedEmail = email.trimmingCharacters(in: .whitespaces)
+
+        guard !trimmedEmail.isEmpty, !password.isEmpty else {
+            errorMessage = "Please enter your email and password."
+            return
+        }
+
+        isLoading = true
+        Task {
+            let success = await AuthManager.shared.login(email: trimmedEmail, password: password)
+            isLoading = false
+            if success {
+                onLoginSuccess?()
+            } else {
+                errorMessage = AuthManager.shared.errorMessage ?? "Something went wrong."
+            }
+        }
+    }
 }
 
 struct RegisterView: View {
@@ -217,6 +254,8 @@ struct RegisterView: View {
     @State private var email: String = ""
     @State private var password: String = ""
     @State private var confirmPassword: String = ""
+    @State private var errorMessage: String? = nil
+    @State private var isLoading = false
 
     var onNavigateToLogin: (() -> Void)? = nil
     var onRegisterSuccess: (() -> Void)? = nil
@@ -292,15 +331,29 @@ struct RegisterView: View {
                                 isSecure: true
                             )
 
-                            Button(action: { onRegisterSuccess?() }) {
-                                Text("Create Account")
-                                    .font(.system(size: 16, weight: .semibold))
-                                    .foregroundColor(.white)
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 16)
-                                    .background(primaryGreen)
-                                    .cornerRadius(25)
+                            if let errorMessage {
+                                Text(errorMessage)
+                                    .font(.system(size: 13))
+                                    .foregroundColor(.red)
+                                    .multilineTextAlignment(.center)
                             }
+
+                            Button(action: createAccount) {
+                                Group {
+                                    if isLoading {
+                                        ProgressView().tint(.white)
+                                    } else {
+                                        Text("Create Account")
+                                            .font(.system(size: 16, weight: .semibold))
+                                            .foregroundColor(.white)
+                                    }
+                                }
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 16)
+                                .background(primaryGreen)
+                                .cornerRadius(25)
+                            }
+                            .disabled(isLoading)
                             .padding(.top, 12)
                         }
 
@@ -317,6 +370,40 @@ struct RegisterView: View {
                     }
                     .padding(.horizontal, 32)
                 }
+            }
+        }
+    }
+
+    private func createAccount() {
+        errorMessage = nil
+        let trimmedEmail = email.trimmingCharacters(in: .whitespaces)
+
+        guard !firstName.isEmpty, !lastName.isEmpty, !trimmedEmail.isEmpty else {
+            errorMessage = "Please fill out all fields."
+            return
+        }
+        guard password.count >= 8 else {
+            errorMessage = "Password must be at least 8 characters."
+            return
+        }
+        guard password == confirmPassword else {
+            errorMessage = "Passwords don't match."
+            return
+        }
+
+        isLoading = true
+        Task {
+            let success = await AuthManager.shared.register(
+                firstName: firstName,
+                lastName: lastName,
+                email: trimmedEmail,
+                password: password
+            )
+            isLoading = false
+            if success {
+                onRegisterSuccess?()
+            } else {
+                errorMessage = AuthManager.shared.errorMessage ?? "Something went wrong."
             }
         }
     }
