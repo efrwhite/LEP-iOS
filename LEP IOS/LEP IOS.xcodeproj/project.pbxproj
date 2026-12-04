@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		91789CB230C28A0C00986D8B /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 91789CB130C28A0C00986D8B /* FirebaseAuth */; };
+		91789CB430C28A0C00986D8B /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 91789CB330C28A0C00986D8B /* FirebaseFirestore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		919492AE3089834300CEEE54 /* LEP IOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "LEP IOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +28,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				91789CB230C28A0C00986D8B /* FirebaseAuth in Frameworks */,
+				91789CB430C28A0C00986D8B /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +72,8 @@
 			);
 			name = "LEP IOS";
 			packageProductDependencies = (
+				91789CB130C28A0C00986D8B /* FirebaseAuth */,
+				91789CB330C28A0C00986D8B /* FirebaseFirestore */,
 			);
 			productName = "LEP IOS";
 			productReference = 919492AE3089834300CEEE54 /* LEP IOS.app */;
@@ -94,6 +103,9 @@
 			);
 			mainGroup = 919492A53089834300CEEE54;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				91789CB030C28A0C00986D8B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 919492AF3089834300CEEE54 /* Products */;
 			projectDirPath = "";
@@ -330,6 +342,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		91789CB030C28A0C00986D8B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		91789CB130C28A0C00986D8B /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 91789CB030C28A0C00986D8B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		91789CB330C28A0C00986D8B /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 91789CB030C28A0C00986D8B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 919492A63089834300CEEE54 /* Project object */;
 }
