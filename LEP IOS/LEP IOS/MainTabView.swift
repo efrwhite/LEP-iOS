@@ -6,6 +6,8 @@
 import SwiftUI
 
 struct MainTabView: View {
+    var onSignOut: (() -> Void)? = nil
+
     var body: some View {
         TabView {
             HomeView()
@@ -28,7 +30,7 @@ struct MainTabView: View {
                     Label("History", systemImage: "folder")
                 }
 
-            ProfileView()
+            ProfileView(onSignOut: onSignOut)
                 .tabItem {
                     Label("Profile", systemImage: "person.crop.square")
                 }

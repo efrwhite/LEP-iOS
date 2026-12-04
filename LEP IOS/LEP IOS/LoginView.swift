@@ -426,7 +426,7 @@ struct LoginRootView: View {
             onBack: onBack
         )
         .navigationDestination(isPresented: $navigateToMainTab) {
-            MainTabView()
+            MainTabView(onSignOut: { navigateToMainTab = false })
                 .navigationBarBackButtonHidden(true)
         }
         .navigationDestination(isPresented: $navigateToRegister) {
@@ -453,7 +453,7 @@ struct RegisterRootView: View {
             onBack: onBack
         )
         .navigationDestination(isPresented: $navigateToMainTab) {
-            MainTabView()
+            MainTabView(onSignOut: { navigateToMainTab = false })
                 .navigationBarBackButtonHidden(true)
         }
         .navigationDestination(isPresented: $isLogin) {

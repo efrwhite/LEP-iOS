@@ -8,27 +8,26 @@
 import SwiftUI
 
 struct ProfileView: View {
+    var onSignOut: (() -> Void)? = nil
+
     var body: some View {
         ZStack {
             backgroundMint.ignoresSafeArea()
-            
-            VStack(spacing: 0) {
-                ScrollView {
-                    VStack(spacing: 24) {
-                        profileHeader
-                        
-                        shareLogCard
-                        
-                        settingsSection
-                        
-                        signOutButton
-                            .padding(.top, 32)
-                            .padding(.bottom, 20)
-                    }
-                    .padding(.horizontal, 24)
-                    .padding(.top, 20)
-                    .padding(.bottom, 20)
+
+            ScrollView {
+                VStack(spacing: 24) {
+                    profileHeader
+
+                    shareLogCard
+
+                    settingsSection
+
+                    signOutButton
+                        .padding(.top, 16)
                 }
+                .padding(.horizontal, 24)
+                .padding(.top, 20)
+                .padding(.bottom, 120)
             }
         }
     }
@@ -193,7 +192,9 @@ struct ProfileView: View {
     }
     
     private var signOutButton: some View {
-        Button(action: {}) {
+        Button(action: {
+            onSignOut?()
+        }) {
             Text("Sign out")
                 .font(.system(size: 20, weight: .semibold))
                 .foregroundColor(red)
